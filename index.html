@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Amna Sabahat · Web Developer (WordPress, Custom Websites, React)</title>
+<meta name="description" content="Amna Sabahat, Computer Science graduate and freelance web developer building WordPress business websites, custom web apps and responsive React interfaces.">
+<meta name="author" content="Amna Sabahat">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Amna Sabahat · Web Developer">
+<meta property="og:description" content="WordPress business websites, custom web apps and responsive React interfaces. Open to web development roles.">
+<meta property="og:url" content="https://amnasabahat.netlify.app/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F3F0F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#110E17" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235B3CC4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='%23fff'%3EAS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#F3F0F7;
+  --surface:#FBFAFD;
+  --fg:#17131F;
+  --muted:#5A5468;
+  --line:#D9D3E3;
+  --accent:#5B3CC4;
+  --accent-ink:#FFFFFF;
+  --accent-soft:#E6DFFA;
+  --ok:#0F7A55;
+  --ok-soft:#D6F0E5;
+  --err:#B42318;
+  --err-soft:#FBE1DE;
+  --f-display:'Sora','Helvetica Neue',Arial,sans-serif;
+  --f-body:'Manrope','Helvetica Neue',Arial,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#110E17;--surface:#19151F;--fg:#ECE8F3;--muted:#A49DB3;--line:#2E2839;
+  --accent:#A994FF;--accent-ink:#110E17;--accent-soft:#2A2145;
+  --ok:#5BD3A2;--ok-soft:#14322A;--err:#FF8A7E;--err-soft:#3A1C1A;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#110E17;--surface:#19151F;--fg:#ECE8F3;--muted:#A49DB3;--line:#2E2839;
+  --accent:#A994FF;--accent-ink:#110E17;--accent-soft:#2A2145;
+  --ok:#5BD3A2;--ok-soft:#14322A;--err:#FF8A7E;--err-soft:#3A1C1A;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{
+  margin:0;-webkit-text-size-adjust:100%;
+  background:var(--bg);color:var(--fg);
+  font:400 16px/1.6 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:1080px;margin:0 auto}
+a{color:inherit}
+[hidden]{display:none!important}
+::selection{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.08}
+p{margin:0}
+.label{font:500 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between;padding-block:14px;border-bottom:1px solid var(--line)}
+nav .mark{font:700 18px var(--f-display);text-decoration:none;letter-spacing:-.01em}
+nav .right{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px}
+nav ul{display:flex;flex-wrap:wrap;gap:2px 18px;list-style:none;margin:0;padding:0}
+nav ul a{font:500 13px var(--f-mono);text-decoration:none;color:var(--muted);padding:6px 0;border-bottom:2px solid transparent}
+nav ul a:hover,nav ul a.on{color:var(--fg);border-bottom-color:var(--accent)}
+.theme{font:500 12px var(--f-mono);border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:6px 10px;border-radius:999px;cursor:pointer}
+.theme:hover{border-color:var(--accent)}
+
+/* hero */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:end;padding-block:72px 56px}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(var(--line) 1.3px,transparent 1.3px);background-size:22px 22px;-webkit-mask-image:linear-gradient(to bottom,#000 0,transparent 85%);mask-image:linear-gradient(to bottom,#000 0,transparent 85%)}
+.kicker{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.status{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 12px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.hero h1{font-size:clamp(3.2rem,9.5vw,7rem);font-weight:800;letter-spacing:-.045em;line-height:.92;margin-block:20px 24px}
+.hero h1 span{color:var(--accent)}
+.hero .role{font:500 1.15rem/1.5 var(--f-body);color:var(--muted);max-width:36ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 15px var(--f-body);padding:13px 22px;border-radius:8px;text-decoration:none;border:1.5px solid var(--fg);cursor:pointer;background:transparent;color:var(--fg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary:hover{box-shadow:0 6px 18px -8px var(--accent)}
+.social{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font:500 13px var(--f-mono)}
+.social a{display:inline-flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;padding:6px 0}
+.social a:hover{color:var(--accent)}
+.social svg{width:18px;height:18px;fill:currentColor;flex:none}
+
+.glance{margin:0;display:grid;background:var(--surface);border:1.5px solid var(--fg);border-radius:12px}
+.glance div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);align-items:baseline}
+.glance div:last-child{border-bottom:0}
+.glance dt{font:500 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.glance dd{margin:0;font-weight:600;font-size:15px}
+
+/* lead form demo */
+.demo{margin:0;padding-block:8px 64px}
+.demo-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:20px}
+.demo-head p{font-size:15px;color:var(--muted);max-width:58ch}
+.lab{border:1.5px solid var(--fg);border-radius:14px;background:var(--surface);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);overflow:hidden}
+.lab>*{padding:24px;min-width:0}
+.formside{border-right:1.5px solid var(--fg);display:grid;gap:14px;align-content:start}
+.formside h3{font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
+.field{display:grid;gap:6px}
+.field label{font:600 13px var(--f-body)}
+.field input,.field select,.field textarea{font:500 15px var(--f-body);color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:11px 13px;width:100%}
+.field textarea{min-height:84px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+.field.bad input,.field.bad select,.field.bad textarea{border-color:var(--err)}
+.field .msg{font:500 12.5px var(--f-body);color:var(--err);min-height:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.formside .btn{justify-self:start}
+.fill{font:500 12px var(--f-mono);background:none;border:0;color:var(--accent);cursor:pointer;padding:4px 0;justify-self:start;text-decoration:underline;text-underline-offset:3px}
+
+.flow{background:var(--bg);display:grid;gap:12px;align-content:start}
+.step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 12px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);transition:opacity .25s,border-color .25s}
+.step .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 12px var(--f-mono);background:var(--accent-soft);color:var(--fg)}
+.step b{font:700 14.5px var(--f-body)}
+.step p{grid-column:2;font-size:13.5px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+.step.idle{opacity:.62}
+.step.done{border-color:var(--ok)}
+.step.done .n{background:var(--ok);color:var(--surface)}
+.step.fail{border-color:var(--err)}
+.step.fail .n{background:var(--err);color:var(--surface)}
+.leads{width:100%;border-collapse:collapse;font:400 12.5px var(--f-mono);margin-top:4px}
+.leads th,.leads td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:0}
+.leads th{color:var(--muted);font-weight:500}
+.leads tr.new td{background:var(--ok-soft)}
+.tablewrap{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:6px 8px 2px}
+.note{font:400 12px/1.5 var(--f-mono);color:var(--muted)}
+
+/* sections */
+section{padding-block:56px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px 48px}
+section>h2{font-size:1.6rem;font-weight:700;letter-spacing:-.02em;position:sticky;top:84px;align-self:start}
+section>h2 small{display:block;margin-bottom:10px}
+.body{min-width:0;display:grid;gap:32px}
+.summary{font:600 clamp(1.25rem,2.4vw,1.65rem)/1.42 var(--f-display);letter-spacing:-.015em;max-width:30em;text-wrap:pretty}
+.body p.plain{max-width:62ch;color:var(--muted)}
+.group{display:grid;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{font:500 13px var(--f-mono);padding:8px 13px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.chips.core li:nth-child(-n+3){background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+/* work */
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border:1.5px solid var(--fg);border-radius:12px;padding:22px;display:grid;gap:12px;align-content:start;min-width:0;position:relative}
+.card.wide{grid-column:1/-1}
+.card .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 12px}
+.card h3{font-size:1.35rem;font-weight:700;letter-spacing:-.015em}
+.card .kind{font:500 12px var(--f-mono);color:var(--accent)}
+.card p{color:var(--muted);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.tags li{font:500 12px var(--f-mono);padding:4px 9px;border-radius:4px;background:var(--accent-soft)}
+.live{justify-self:start;display:inline-flex;align-items:center;gap:8px;font:600 14px var(--f-body);color:var(--accent);text-decoration:none;padding:6px 0;border-bottom:1.5px solid transparent}
+.live:hover{border-bottom-color:var(--accent)}
+.live small{font:400 12px var(--f-mono);color:var(--muted)}
+
+/* timeline */
+.tl{gap:0}
+.entry{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:0 0 40px 32px;border-left:2px solid var(--line);margin-left:6px}
+.entry:last-child{padding-bottom:0;border-left-color:transparent}
+.entry::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.entry h3{font-size:1.35rem;font-weight:700;letter-spacing:-.01em}
+.entry .when{font:500 13px var(--f-mono);color:var(--accent);white-space:nowrap;padding-top:6px}
+.entry .org{grid-column:1/-1;color:var(--muted);font-weight:600}
+.entry ul{grid-column:1/-1;margin:12px 0 0;padding-left:1.1em;display:grid;gap:8px;max-width:62ch}
+.entry li::marker{color:var(--accent)}
+
+/* education */
+.edu{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px}
+.edu b{font:700 1.15rem var(--f-display)}
+.edu span{color:var(--muted)}
+.edu time{font:500 13px var(--f-mono);color:var(--muted);grid-row:1;grid-column:2;padding-top:4px}
+
+/* contact */
+.contact{background:var(--fg);color:var(--bg);border-radius:14px;padding:40px;display:grid;gap:18px;align-content:start}
+.contact .label{color:var(--bg);opacity:.65}
+.body .contact p.big{color:var(--bg);font:800 clamp(1.8rem,4.6vw,3rem)/1.06 var(--f-display);letter-spacing:-.03em;max-width:16em}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.row .val{font:400 15px var(--f-mono);color:inherit;overflow-wrap:anywhere}
+.row .label{min-width:72px}
+.contact .btn{background:var(--bg);color:var(--fg);border-color:var(--bg)}
+.copy{font:500 12px var(--f-mono);border:1px solid currentColor;background:transparent;color:inherit;padding:6px 10px;border-radius:4px;cursor:pointer;opacity:.85}
+.copy:hover{opacity:1}
+
+footer{padding-block:32px 40px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font:400 13px var(--f-mono);color:var(--muted)}
+footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--accent)}
+
+@media (max-width:900px){
+  .lab{grid-template-columns:1fr}
+  .formside{border-right:0;border-bottom:1.5px solid var(--fg)}
+}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:36px;padding-block:44px 32px;align-items:start}
+  section{grid-template-columns:1fr;padding-block:40px}
+  section>h2{position:static}
+  .work{grid-template-columns:1fr}
+  .entry{grid-template-columns:1fr;padding-left:24px}
+  .entry .when{padding-top:0}
+  .edu{grid-template-columns:1fr}
+  .edu time{grid-row:auto;grid-column:auto;padding-top:0}
+  .contact{padding:24px}
+}
+@media (max-width:640px){
+  body{font-size:15.5px}
+  nav{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding-block:10px 0}
+  nav .right{display:contents}
+  nav .theme{grid-row:1;grid-column:2}
+  nav ul{grid-column:1/-1;flex-wrap:nowrap;gap:22px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 28px),transparent)}
+  nav ul::-webkit-scrollbar{display:none}
+  nav ul a{display:block;white-space:nowrap;padding:8px 0 10px}
+  html{scroll-padding-top:100px}
+  .hero{padding-block:32px 28px}
+  .cta .btn{flex:1 1 140px}
+  .glance div{grid-template-columns:1fr;gap:2px;padding:12px 16px}
+  .demo{padding-bottom:40px}
+  .lab>*{padding:18px}
+  .formside .btn{justify-self:stretch}
+  .card{padding:18px}
+  .contact{padding:22px 18px}
+  .contact .row:first-of-type .btn{flex:1 1 100%}
+  .row .label{min-width:0;flex-basis:100%;margin-bottom:-4px}
+  .leads .opt{display:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  .btn{transition:transform .15s,box-shadow .15s}
+  .card{transition:transform .2s}
+  .card:hover{transform:translateY(-2px)}
+  .status i{animation:ping 2.2s infinite}
+  @keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 55%,transparent)}70%,100%{box-shadow:0 0 0 9px transparent}}
+  .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .js .reveal.in{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav aria-label="Main">
+    <a class="mark" href="#top">Amna Sabahat</a>
+    <div class="right">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="theme" id="theme" type="button" aria-label="Switch light and dark theme">Theme</button>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div>
+      <div class="kicker"><span class="status"><i></i>Open to work</span><span class="label">WordPress · Custom websites · React</span></div>
+      <h1>Amna<br><span>Sabahat</span></h1>
+      <p class="role">Web developer building business websites, lead forms and responsive web apps that clients can actually hand over and run.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">See live work</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+      <div class="social">
+        <a href="https://github.com/AmnaScript" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/amnasabahat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a>
+      </div>
+    </div>
+    <dl class="glance">
+      <div><dt>Based in</dt><dd>Pakistan</dd></div>
+      <div><dt>Degree</dt><dd>BS Computer Science, KUST, 2025</dd></div>
+      <div><dt>Freelance</dt><dd>Client websites since 2023</dd></div>
+      <div><dt>Builds with</dt><dd>WordPress, React, Tailwind</dd></div>
+      <div><dt>Ships to</dt><dd>Netlify, Vercel</dd></div>
+    </dl>
+  </header>
+
+  <figure class="demo" id="demo" aria-label="Interactive lead form demo">
+    <div class="demo-head">
+      <span class="label">Try it · a lead form, end to end</span>
+      <p>Most business sites live or die by their contact form. Fill this one in, or submit it empty, and watch each check a real form runs before a lead reaches the client.</p>
+    </div>
+    <div class="lab">
+      <form class="formside" id="lead" novalidate>
+        <h3>Book a ride</h3>
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="off"><span class="msg" id="m-name"></span></div>
+        <div class="field"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" inputmode="email" autocomplete="off"><span class="msg" id="m-mail"></span></div>
+        <div class="field"><label for="f-svc">Service</label>
+          <select id="f-svc" name="service"><option value="">Choose one</option><option>Airport transfer</option><option>Hourly chauffeur</option><option>Event booking</option></select>
+          <span class="msg" id="m-svc"></span></div>
+        <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message"></textarea><span class="msg" id="m-msg"></span></div>
+        <div class="hp" aria-hidden="true"><label for="f-web">Leave this empty</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+        <button class="btn primary" type="submit">Send request</button>
+        <button class="fill" type="button" id="fill">Fill with sample data</button>
+      </form>
+      <div class="flow" aria-live="polite">
+        <div class="step idle" id="st1"><span class="n">1</span><b>Validate fields</b><p id="p1">Required fields and email format are checked before anything is sent.</p></div>
+        <div class="step idle" id="st2"><span class="n">2</span><b>Spam check</b><p id="p2">A hidden honeypot field catches bots that fill in every input.</p></div>
+        <div class="step idle" id="st3"><span class="n">3</span><b>Notify the client</b><p id="p3">An email goes to the business inbox with the lead details.</p></div>
+        <div class="step idle" id="st4"><span class="n">4</span><b>Save the lead</b><p id="p4">The entry is stored so nothing gets lost in an inbox.</p></div>
+        <div class="tablewrap">
+          <table class="leads">
+            <thead><tr><th>Name</th><th>Service</th><th class="opt">Received</th></tr></thead>
+            <tbody id="rows">
+              <tr><td>Sara K.</td><td>Airport transfer</td><td class="opt">09:12</td></tr>
+              <tr><td>Bilal R.</td><td>Event booking</td><td class="opt">10:47</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Demo only: nothing leaves this page. Sample entries are made up.</p>
+      </div>
+    </div>
+  </figure>
+
+  <section id="about">
+    <h2><small class="label">About</small>Summary</h2>
+    <div class="body">
+      <p class="summary">Computer Science graduate and freelance web developer who builds business websites and custom web applications.</p>
+      <p class="plain">I work hands-on with WordPress, Elementor, HTML5, CSS3, JavaScript and React. Most of my work is turning a client's requirements into clear, mobile-friendly pages, wiring up contact and lead forms, handling revisions, and deploying. I troubleshoot issues before handover so the site works on every device from day one.</p>
+    </div>
+  </section>
+
+  <section id="work">
+    <h2><small class="label">Work</small>Live projects</h2>
+    <div class="body">
+      <div class="work">
+        <article class="card wide">
+          <div class="top"><h3>FilmHex</h3><span class="kind">Public web platform</span></div>
+          <p>Responsive public-facing web platform for a colour grading brand, built to work cleanly across phone, tablet and desktop.</p>
+          <ul class="tags"><li>Responsive design</li><li>Cross-device testing</li></ul>
+          <a class="live" href="https://filmhex.com/" target="_blank" rel="noopener">Visit filmhex.com ↗</a>
+        </article>
+        <article class="card">
+          <div class="top"><h3>NEXUS</h3><span class="kind">Web application</span></div>
+          <p>Completed interactive web application demonstrating reusable UI components, dashboards and responsive design.</p>
+          <ul class="tags"><li>UI components</li><li>Dashboards</li><li>Responsive</li></ul>
+          <a class="live" href="https://nexus-o1wr.vercel.app/" target="_blank" rel="noopener">Live demo ↗ <small>Vercel</small></a>
+        </article>
+        <article class="card">
+          <div class="top"><h3>Ink Link</h3><span class="kind">Real-time app</span></div>
+          <p>Interactive real-time application built with React on the front end and Node.js on the back end.</p>
+          <ul class="tags"><li>React</li><li>Node.js</li><li>Real-time</li></ul>
+          <a class="live" href="https://inklink-sigma.vercel.app/" target="_blank" rel="noopener">Live demo ↗ <small>Vercel</small></a>
+        </article>
+        <article class="card">
+          <div class="top"><h3>Karigar</h3><span class="kind">Marketplace</span></div>
+          <p>Services marketplace application connecting customers with skilled workers.</p>
+          <ul class="tags"><li>Marketplace</li><li>Web app</li></ul>
+          <a class="live" href="https://karigars.netlify.app/" target="_blank" rel="noopener">Live demo ↗ <small>Netlify</small></a>
+        </article>
+        <article class="card">
+          <div class="top"><h3>Client WordPress sites</h3><span class="kind">Freelance</span></div>
+          <p>Golden Ratio Black Car Service and other business websites: page building, contact forms, and content and layout changes.</p>
+          <ul class="tags"><li>WordPress</li><li>Elementor</li><li>Contact forms</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2><small class="label">Skills</small>Toolkit</h2>
+    <div class="body">
+      <div class="group">
+        <span class="label">WordPress and business websites</span>
+        <ul class="chips core"><li>WordPress</li><li>Elementor</li><li>Contact Form 7</li><li>Fluent Forms</li><li>Plugin setup</li><li>Landing pages</li><li>Content updates</li><li>Responsive QA</li></ul>
+      </div>
+      <div class="group">
+        <span class="label">Front end and custom development</span>
+        <ul class="chips core"><li>React.js</li><li>JavaScript (ES6+)</li><li>TypeScript</li><li>HTML5</li><li>CSS3</li><li>Tailwind CSS</li><li>Bootstrap</li><li>jQuery</li></ul>
+      </div>
+      <div class="group">
+        <span class="label">Delivery and integrations</span>
+        <ul class="chips"><li>REST APIs</li><li>Form workflows</li><li>Basic SEO</li><li>Image optimization</li><li>Git and GitHub</li><li>Vercel</li><li>Netlify</li><li>Debugging</li><li>Cross-device testing</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2><small class="label">Experience</small>Where I've worked</h2>
+    <div class="body tl">
+      <article class="entry">
+        <h3>Freelance Web Developer</h3>
+        <span class="when">2023 – Present</span>
+        <p class="org">Independent client projects</p>
+        <ul>
+          <li>Built and updated business websites, custom layouts and client-facing features; collected requirements, implemented feedback and prepared pages for handover.</li>
+          <li>Configured WordPress pages, Elementor sections, contact and lead capture forms, and responsive layouts; handled content updates and troubleshooting.</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <h3>Frontend Developer</h3>
+        <span class="when">2025 – 2026</span>
+        <p class="org">ADI.one / TechSol Labs · Project-based</p>
+        <ul>
+          <li>Implemented responsive interfaces and dashboard components with HTML, CSS, Bootstrap and JavaScript; fixed layout and interaction issues across screen sizes.</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <h3>Web Development Intern</h3>
+        <span class="when">6 months</span>
+        <p class="org">NEP–NIC Kohat</p>
+        <ul>
+          <li>Worked on WordPress website development and updates, including the Paracha Plastic business website.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2><small class="label">Education</small>Studies</h2>
+    <div class="body">
+      <div class="edu"><b>BS Computer Science</b><span>Kohat University of Science and Technology (KUST)</span><time>2021 – 2025</time></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2><small class="label">Contact</small>Say hello</h2>
+    <div class="body">
+      <div class="contact">
+        <span class="label">Open to</span>
+        <p class="big">Web development roles and freelance website projects.</p>
+        <div class="row">
+          <a class="btn" href="mailto:amnakha3456@gmail.com">Email me</a>
+          <span class="val" id="mail">amnakha3456@gmail.com</span>
+          <button class="copy" type="button" data-copy="mail">Copy</button>
+        </div>
+        <div class="row">
+          <span class="label">Phone</span>
+          <a class="val" id="tel" href="tel:+923715128146">+92 371 5128146</a>
+          <button class="copy" type="button" data-copy="tel">Copy</button>
+        </div>
+        <div class="row"><span class="label">GitHub</span><a class="val" href="https://github.com/AmnaScript" target="_blank" rel="noopener">github.com/AmnaScript</a></div>
+        <div class="row"><span class="label">LinkedIn</span><a class="val" href="https://www.linkedin.com/in/amnasabahat" target="_blank" rel="noopener">linkedin.com/in/amnasabahat</a></div>
+        <div class="row"><span class="label">Location</span><span class="val">Pakistan</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer><span>© 2026 Amna Sabahat</span><a href="#top">Back to top ↑</a></footer>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+
+/* copy buttons */
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.dataset.copy);
+    function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected'}
+    function ok(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)}
+    try{navigator.clipboard.writeText(el.textContent.trim()).then(ok,sel)}catch(e){sel()}
+  });
+});
+
+/* theme, nav highlight, reveal */
+(function(){
+  var root=document.documentElement,btn=document.getElementById('theme');
+  function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+  function label(){btn.textContent=isDark()?'Light mode':'Dark mode'}
+  try{var s=localStorage.getItem('theme');if(s)root.setAttribute('data-theme',s)}catch(e){}
+  label();
+  try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',label)}catch(e){}
+  btn.addEventListener('click',function(){
+    var n=isDark()?'light':'dark';root.setAttribute('data-theme',n);
+    try{localStorage.setItem('theme',n)}catch(e){}
+    label();
+  });
+  var links=document.querySelectorAll('nav ul a');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){links.forEach(function(a){var on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on){var ul=a.closest('ul');if(ul.scrollWidth>ul.clientWidth)ul.scrollTo({left:a.offsetLeft-ul.offsetLeft-16,behavior:'smooth'})}})}
+    })},{rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('section[id]').forEach(function(s){io.observe(s)});
+    var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('section, .demo').forEach(function(el){el.classList.add('reveal');rv.observe(el)});
+  }
+})();
+
+/* lead form demo */
+(function(){
+  var form=document.getElementById('lead');
+  var f={name:document.getElementById('f-name'),mail:document.getElementById('f-mail'),svc:document.getElementById('f-svc'),msg:document.getElementById('f-msg'),web:document.getElementById('f-web')};
+  var st=[1,2,3,4].map(function(n){return document.getElementById('st'+n)});
+  var p=[1,2,3,4].map(function(n){return document.getElementById('p'+n)});
+  var base=p.map(function(x){return x.textContent});
+  var rows=document.getElementById('rows'),timers=[];
+  function setErr(k,id,text){var el=document.getElementById(id);el.textContent=text;f[k].closest('.field').classList.toggle('bad',!!text)}
+  function reset(){timers.forEach(clearTimeout);timers=[];st.forEach(function(s,i){s.className='step idle';p[i].textContent=base[i]})}
+  function later(fn,ms){timers.push(setTimeout(fn,matchMedia('(prefers-reduced-motion: reduce)').matches?0:ms))}
+  function clean(s){return s.replace(/[<>&]/g,'')}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();reset();
+    var errs=0,name=f.name.value.trim(),mail=f.mail.value.trim(),svc=f.svc.value,msg=f.msg.value.trim();
+    setErr('name','m-name',name?'':'Please enter your name.');if(!name)errs++;
+    var mailOk=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail);
+    setErr('mail','m-mail',!mail?'Please enter your email.':mailOk?'':'That email doesn\u2019t look right.');if(!mailOk)errs++;
+    setErr('svc','m-svc',svc?'':'Pick a service.');if(!svc)errs++;
+    setErr('msg','m-msg',msg.length>=10?'':'Add a few words (10+ characters).');if(msg.length<10)errs++;
+    if(errs){st[0].className='step fail';p[0].textContent=errs+(errs===1?' field needs':' fields need')+' fixing. Nothing was sent.';var first=form.querySelector('.bad input,.bad select,.bad textarea');if(first)first.focus();return}
+    st[0].className='step done';p[0].textContent='All 4 fields passed.';
+    later(function(){
+      if(f.web.value){st[1].className='step fail';p[1].textContent='Honeypot was filled: treated as spam and dropped.';return}
+      st[1].className='step done';p[1].textContent='Honeypot empty: looks like a real person.';
+      later(function(){
+        st[2].className='step done';p[2].textContent='Email to the business: \u201cNew '+svc.toLowerCase()+' request from '+clean(name)+'\u201d.';
+        later(function(){
+          st[3].className='step done';p[3].textContent='Saved as lead #'+(rows.children.length+1)+'.';
+          var d=new Date(),t=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+          var tr=document.createElement('tr');tr.className='new';
+          [clean(name),svc,t].forEach(function(v,i){var td=document.createElement('td');td.textContent=v;if(i===2)td.className='opt';tr.appendChild(td)});
+          rows.appendChild(tr);
+          if(rows.children.length>4)rows.removeChild(rows.firstElementChild);
+        },550);
+      },550);
+    },550);
+  });
+  ['name','mail','svc','msg'].forEach(function(k){f[k].addEventListener('input',function(){f[k].closest('.field').classList.remove('bad');f[k].closest('.field').querySelector('.msg').textContent=''})});
+  document.getElementById('fill').addEventListener('click',function(){
+    f.name.value='Ayesha Malik';f.mail.value='ayesha@example.com';f.svc.value='Airport transfer';f.msg.value='Need a pickup from the airport on Friday at 6 pm.';
+    form.querySelectorAll('.field').forEach(function(x){x.classList.remove('bad');x.querySelector('.msg').textContent=''});
+  });
+})();
+</script>
+
+</body>
+</html>
